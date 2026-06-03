@@ -1,0 +1,30 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  creationTimestamp: "2026-05-18T19:11:46Z"
+  generation: 1
+  name: apply-manifests
+  namespace: pipelines-tutorial
+  resourceVersion: "269448"
+  uid: 1d6a2c7d-5a2f-41a0-bd5f-c57840a9a018
+spec:
+  params:
+  - default: k8s
+    description: The directory in source that contains yaml manifests
+    name: manifest_dir
+    type: string
+  steps:
+  - args:
+    - |-
+      echo Applying manifests in $(inputs.params.manifest_dir) directory
+      oc apply -f $(inputs.params.manifest_dir)
+      echo -----------------------------------
+    command:
+    - /bin/bash
+    - -c
+    computeResources: {}
+    image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+    name: apply
+    workingDir: /workspace/source
+  workspaces:
+  - name: source

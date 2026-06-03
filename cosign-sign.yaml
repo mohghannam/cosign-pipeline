@@ -1,0 +1,30 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"tekton.dev/v1","kind":"Task","metadata":{"annotations":{},"name":"cosign-sign","namespace":"pipelines-tutorial"},"spec":{"params":[{"name":"IMAGE","type":"string"},{"name":"IMAGE_DIGEST","type":"string"}],"steps":[{"image":"registry.redhat.io/rhtas/cosign-rhel9:1.3.4-1776330019","name":"sign-image","script":"#!/bin/sh\nset -e\n\nFULL_IMAGE=\"$(params.IMAGE)@$(params.IMAGE_DIGEST)\"\n\ncosign sign \\\n  --key k8s://pipelines-tutorial/signing-secrets --yes ${FULL_IMAGE}\n"}]}}
+  creationTimestamp: "2026-05-18T20:04:40Z"
+  generation: 9
+  name: cosign-sign
+  namespace: pipelines-tutorial
+  resourceVersion: "1337510"
+  uid: 15f90907-6394-4b6b-90c0-68b7dd385b27
+spec:
+  params:
+  - name: IMAGE
+    type: string
+  - name: IMAGE_DIGEST
+    type: string
+  steps:
+  - computeResources: {}
+    image: registry.redhat.io/rhtas/cosign-rhel9:1.3.4-1776330019
+    name: sign-image
+    script: |
+      #!/bin/sh
+      set -e
+
+      FULL_IMAGE="$(params.IMAGE)@$(params.IMAGE_DIGEST)"
+
+      cosign sign \
+        --key k8s://pipelines-tutorial/signing-secrets --yes ${FULL_IMAGE}
